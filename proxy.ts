@@ -5,6 +5,7 @@ const allowEdit=new Set(["/admin/market-intelligence/session","/admin/market-int
 const SEND="/admin/market-intelligence/queue/send";
 export function proxy(req:NextRequest){
  const e=process.env;
+ if(e.VERCEL_ENV==="production"&&e.MI_MAKE_HOSTED_QA!=="true"&&e.CM_QA_WRITABLE_SANDBOX!=="true")return NextResponse.next();
  // Local synthetic E2E tests use their separate filesystem-based registry;
  // Vercel always supplies VERCEL/VERCEL_ENV, so cloud QA still fails closed.
  if(!e.VERCEL&&!e.VERCEL_ENV&&e.NODE_ENV==="production"&&["127.0.0.1","localhost"].includes(req.nextUrl.hostname))return NextResponse.next();

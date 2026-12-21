@@ -22,7 +22,7 @@ export function vipConfig():VipConfig{
  const isolatedLocalQa=process.env.MI_MAKE_LOCAL_QA==="true"&&process.env.MI_EDITORIAL_MODE==="local"&&process.env.NODE_ENV==="production"&&!process.env.VERCEL&&!process.env.VERCEL_ENV&&!!process.env.MI_EDITORIAL_TEST_QUEUE_FILE&&!!process.env.MI_EDITORIAL_TEST_FILE;
  const hostedQa=hostedQaIsolated();
  if(process.env.MI_MAKE_HOSTED_QA==="true"&&!hostedQa)return disabled("Hosted TEST sending is forbidden outside its private Vercel Preview and sandbox storage branch.");
- if(!isolatedLocalQa&&!hostedQa&&(process.env.VERCEL_ENV!=="production"||process.env.MI_EDITORIAL_MODE!=="production"))return disabled("Test-group sending is disabled outside authorised Production mode.");
+ if(!isolatedLocalQa&&!hostedQa)return disabled("Delivery is disabled outside isolated TEST acceptance.");
  if(process.env.MI_MAKE_DESTINATION!=="TEST_ONLY")return disabled("Only the isolated TEST_ONLY destination is permitted.");
  try{makeWebhookURL(process.env.MI_MAKE_WEBHOOK_URL??"")}catch{return disabled("The Make.com webhook endpoint is not configured securely.")}
  const key=process.env.MI_MAKE_WEBHOOK_API_KEY??"";

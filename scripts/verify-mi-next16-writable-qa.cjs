@@ -5,6 +5,7 @@ const CANDIDATE="0200d4cc-6aa7-4b3f-abb5-a1ba52195667";
 function verify(e){
  const cloud=e.VERCEL==="1"||["production","preview"].includes(e.VERCEL_ENV);
  if(!cloud)return {cloud:false,ok:true,sendArmed:false};
+ if(e.VERCEL_ENV==="production"&&e.MI_MAKE_HOSTED_QA!=="true"&&e.CM_QA_WRITABLE_SANDBOX!=="true")return {cloud:true,ok:true,sendArmed:false};
  const checks=[
  ["VERCEL","1"],["VERCEL_ENV","preview"],["VERCEL_GIT_COMMIT_REF",BRANCH],["VERCEL_GIT_REPO_SLUG","cryptomainly-portal"],
  ["CM_QA_WRITABLE_SANDBOX","true"],["MI_EDITORIAL_MODE","preview"],["MI_MAKE_HOSTED_QA","true"],["MI_EDITORIAL_QA_BRANCH",STATE],
