@@ -238,8 +238,8 @@ export default function MarketIntelligenceDashboard({
           {!screenshot && (
             <div className="mi-edition-navigation">
               <span className="mi-edition-status">{isArchive ? "Archived edition — preserved for reference" : "Latest published research"}</span>
-              {isArchive && <a href="/vip/market-intelligence">View latest research ↗</a>}
-              <a href="/vip/market-intelligence/archive">Browse research archive →</a>
+              {isArchive && <a href="/market-intelligence">View latest research ↗</a>}
+              <a href="/market-intelligence/archive">Browse research archive →</a>
             </div>
           )}
         </section>

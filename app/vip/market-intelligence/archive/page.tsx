@@ -42,7 +42,7 @@ export default async function ResearchArchiveIndex({ searchParams }: {searchPara
             <span><b>CryptoMainly</b><small>RESEARCH ARCHIVE</small></span>
           </a>
           <nav className="mi-nav" aria-label="Research navigation">
-            <a className="mi-return" href="/vip/market-intelligence">← Latest research</a>
+            <a className="mi-return" href="/market-intelligence">← Latest research</a>
           </nav>
         </div>
       </header>
@@ -56,10 +56,10 @@ export default async function ResearchArchiveIndex({ searchParams }: {searchPara
             when each edition was published, not current trading opportunities.
           </p>
           <div className="mi-edition-navigation">
-            <a href="/vip/market-intelligence">View latest research →</a>
+            <a href="/market-intelligence">View latest research →</a>
           </div>
         </section>
-        <form method="get" action="/vip/market-intelligence/archive" className="mi-archive-search">
+        <form method="get" action="/market-intelligence/archive" className="mi-archive-search">
           <label>Search all published research
             <input name="q" type="search" defaultValue={q} maxLength={160} placeholder="Asset, ticker, analyst, pattern or keyword" />
           </label>
@@ -76,7 +76,7 @@ export default async function ResearchArchiveIndex({ searchParams }: {searchPara
             </select>
           </label>
           <button type="submit">Search</button>
-          {searching && <a href="/vip/market-intelligence/archive">Clear filters</a>}
+          {searching && <a href="/market-intelligence/archive">Clear filters</a>}
         </form>
         <div className="mi-section-heading">
           <h2>{searching ? "Matching editions" : "Published editions"}</h2>
@@ -98,7 +98,7 @@ export default async function ResearchArchiveIndex({ searchParams }: {searchPara
                 {edition.highlights.join(" · ")}
                 {edition.slug === LATEST_RESEARCH_EDITION?.slug ? " · Current edition" : ""}
               </span>
-              <a href={"/vip/market-intelligence/archive/" + edition.slug}>Open this edition ↗</a>
+              <a href={"/market-intelligence/archive/" + edition.slug}>Open this edition ↗</a>
             </article>
           ))}
         </div>
@@ -107,7 +107,7 @@ export default async function ResearchArchiveIndex({ searchParams }: {searchPara
             <strong>Historical research, not live trading signals</strong>
             <p>Charts and commentary may become outdated. Publication dates and original X sources are preserved to provide context, not to suggest a current entry or exit.</p>
           </div>
-          <a href="/vip/market-intelligence">Latest Research ↗</a>
+          <a href="/market-intelligence">Latest Research ↗</a>
         </aside>
       </main>
       <footer className="mi-footer"><div className="mi-shell">© 2026 CryptoMainly · Research archive</div></footer>
